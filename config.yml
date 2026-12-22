@@ -1,5 +1,5 @@
 baseURL: https://athecoder.com
-languageCode: en-us
+locale: en-us
 title: Arash
 theme: "PaperMod"
 params:
