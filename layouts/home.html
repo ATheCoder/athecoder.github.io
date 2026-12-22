@@ -1,0 +1,90 @@
+{{- define "main" }}
+{{- $p := .Params }}
+<article class="landing">
+    <header class="landing-hero">
+        <h1>{{ $p.name }} <span>{{ $p.role }}</span></h1>
+        <p class="landing-lead">{{ $p.lead | markdownify }}</p>
+        <a class="landing-email" href="mailto:{{ $p.email }}">{{ $p.email }}</a>
+    </header>
+
+    {{- with $p.emailed }}
+    <section class="landing-note">
+        <h2><mark>{{ .title }}</mark></h2>
+        <p>{{ .text | markdownify }}</p>
+    </section>
+    {{- end }}
+
+    {{- with $p.fixes }}
+    <section>
+        <h2>{{ .title }}</h2>
+        <p class="landing-intro">{{ .intro | markdownify }}</p>
+        <ul class="landing-fixes">
+            {{- range .items }}
+            <li>
+                <div>
+                    <h3>{{ .title }}</h3>
+                    <p>{{ .text | markdownify }}</p>
+                </div>
+                <div>
+                    <p class="landing-example">{{ .example | markdownify }}</p>
+                    {{- with .done }}
+                    <p class="landing-done">{{ . | markdownify }}</p>
+                    {{- end }}
+                </div>
+            </li>
+            {{- end }}
+        </ul>
+    </section>
+    {{- end }}
+
+    {{- with $p.steps }}
+    <section>
+        <h2>{{ .title }}</h2>
+        <ol class="landing-steps">
+            {{- range .items }}
+            <li>
+                <h3>{{ .title }}</h3>
+                <p>{{ .text | markdownify }}</p>
+            </li>
+            {{- end }}
+        </ol>
+        <p>{{ .access | markdownify }}</p>
+    </section>
+    {{- end }}
+
+    {{- with $p.result }}
+    <section>
+        <h2>{{ .title }}</h2>
+        <p>{{ .text | markdownify }}</p>
+        <table class="landing-result">
+            <thead>
+                <tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr>
+            </thead>
+            <tbody>
+                {{- range .rows }}
+                <tr><th scope="row">{{ .what }}</th><td>{{ .before }}</td><td>{{ .after }}</td></tr>
+                {{- end }}
+            </tbody>
+        </table>
+        <p class="landing-small">{{ .note | markdownify }}</p>
+    </section>
+    {{- end }}
+
+    {{- with $p.about }}
+    <section>
+        <h2>{{ .title }}</h2>
+        <div class="landing-about">
+            {{- with .photo }}
+            <img src="{{ . | relURL }}" alt="{{ $p.name }}" width="128" height="128" loading="lazy">
+            {{- end }}
+            <p>{{ .text | markdownify }}</p>
+        </div>
+        <a class="landing-email" href="mailto:{{ $p.email }}">{{ $p.email }}</a>
+    </section>
+    {{- end }}
+
+    <nav class="landing-links" aria-label="Elsewhere">
+        <a href="{{ $p.linkedin }}">LinkedIn</a>
+    </nav>
+</article>
+{{- end }}

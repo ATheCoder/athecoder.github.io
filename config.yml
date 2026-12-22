@@ -1,22 +1,12 @@
 baseURL: https://athecoder.com
 locale: en-us
-title: Arash
+title: "Arash Arbabi, freelance Shopify developer"
 theme: "PaperMod"
 params:
-    GoogleAnalyticsID: "G-V05TN52E0Q"
+    description: "I find faults that shoppers run into on Shopify stores, and fix them for a fixed price."
     hideFooter: true
     ShowReadingTime: true
-    homeInfoParams:
-        Title: "Arash Arbabi"
-        Content: |
-          I am a software engineer. Hope to become an AI scientist soon.  
-
-    socialIcons: # optional
-        - name: "cv"
-          url: "resume.pdf"
-        - name: "stackoverflow"
-          url: "https://stackoverflow.com/users/7116724/athecoder"
-        - name: "linkedin"
-          url: "https://www.linkedin.com/in/arash-arbabi-76603b177/"
-        - name: "twitter"
-          url: "https://twitter.com/ATheCoder"
+    label:
+        text: "athecoder.com"
+    schema:
+        publisherType: "Person"

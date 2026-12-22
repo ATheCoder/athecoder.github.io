@@ -1,0 +1,261 @@
+/* Home page only. Text and background colours come from the theme, so dark mode follows along. */
+body:has(.landing) {
+    background: var(--theme);
+}
+
+/* The page is short, and on phones this button sits on top of the figures. */
+body:has(.landing) .top-link {
+    display: none;
+}
+
+.landing {
+    --highlighter: #ffe08a;
+    --ink: #1e1e1e;
+    padding: 40px 0 24px;
+    color: var(--content);
+}
+
+.landing section {
+    margin-top: 72px;
+}
+
+.landing h2 {
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+}
+
+.landing h3 {
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.landing p {
+    text-wrap: pretty;
+}
+
+.landing mark,
+.landing-example strong {
+    margin: 0 -0.05em;
+    padding: 0.05em 0.15em;
+    border-radius: 3px;
+    background: var(--highlighter);
+    color: var(--ink);
+    font-weight: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Top of the page */
+.landing-hero h1 {
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.landing-hero h1 span {
+    display: block;
+    color: var(--secondary);
+}
+
+.landing .landing-lead {
+    max-width: 30em;
+    margin: 20px 0 28px;
+    font-size: 21px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+.landing-email {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--theme);
+    font-weight: 600;
+}
+
+.landing-email:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.landing a:focus-visible {
+    outline: 3px solid var(--highlighter);
+    outline-offset: 3px;
+}
+
+.landing section.landing-note {
+    margin-top: 48px;
+}
+
+.landing-note h2 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+/* What I fix */
+.landing-intro {
+    color: var(--secondary);
+}
+
+.landing-fixes {
+    margin-top: 24px;
+    list-style: none;
+}
+
+.landing-fixes li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    padding: 24px 0;
+    border-top: 1px solid var(--tertiary);
+}
+
+.landing-example {
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    color: var(--primary);
+}
+
+.landing-done {
+    margin-top: 12px;
+    padding-inline-start: 18px;
+    color: var(--secondary);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.landing-done strong {
+    color: var(--primary);
+}
+
+/* How it works */
+.landing-steps {
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.landing-steps li {
+    position: relative;
+    padding: 0 0 20px 44px;
+    counter-increment: step;
+}
+
+.landing-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -4px;
+    color: var(--secondary);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* A recent fix */
+.landing-result {
+    display: table;
+    margin: 24px 0 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.landing-result th,
+.landing-result td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--tertiary);
+    text-align: end;
+    white-space: nowrap;
+}
+
+.landing-result th + td,
+.landing-result td + td,
+.landing-result th + th {
+    padding-inline-start: 20px;
+}
+
+.landing-result thead th {
+    color: var(--secondary);
+    font-weight: 400;
+}
+
+.landing-result tbody th {
+    text-align: start;
+    font-weight: 400;
+    white-space: normal;
+}
+
+.landing-result td:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.landing-small {
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+/* About me */
+.landing-about {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.landing-about img {
+    flex: none;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Bottom of the page */
+.landing section > .landing-email {
+    margin-top: 24px;
+}
+
+.landing-links {
+    display: flex;
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.landing-links a {
+    padding: 10px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+    .landing {
+        padding-top: 16px;
+    }
+
+    .landing section {
+        margin-top: 56px;
+    }
+
+    .landing-hero h1 {
+        font-size: 36px;
+    }
+
+    .landing .landing-lead {
+        font-size: 20px;
+    }
+
+    .landing-fixes li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .landing-about {
+        flex-direction: column;
+        align-items: start;
+    }
+}

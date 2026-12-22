@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Share image for athecoder.com</title>
+<!--
+  The 1200 x 630 picture shown when someone shares athecoder.com. After an edit, rebuild it from the repo folder:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --screenshot="$PWD/static/share.png" "file://$PWD/sources/share.html"
+-->
+<style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 1200px;
+        height: 630px;
+        padding: 68px 80px 60px;
+        background: #fff;
+        color: #1e1e1e;
+        font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+    h1 { font-size: 77px; line-height: 1.12; white-space: nowrap; letter-spacing: -0.025em; }
+    h1 span { display: block; color: #6c6c6c; }
+    .example { padding: 30px 40px; border-radius: 16px; background: #f5f5f5; font-size: 40px; line-height: 1.5; }
+    mark { padding: 0.05em 0.15em; border-radius: 6px; background: #ffe08a; color: inherit; }
+    footer { font-size: 34px; font-weight: 600; }
+</style>
+<h1>Arash Arbabi <span>Freelance Shopify developer</span></h1>
+<p class="example">Your banner says free delivery over <mark>£35</mark>.<br>Your delivery policy says <mark>£30</mark>.</p>
+<footer>athecoder.com</footer>
+</html>
